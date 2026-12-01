@@ -81,17 +81,17 @@ class MeuUserDict:
     def __len__(self):
         return len(self.data)
 
-    # Q2: Inclusão
+    #Inclusão
     def __setitem__(self, chave, valor):
         self.data[chave] = valor
 
-    # Q3: Busca
+    #Busca
     def __getitem__(self, chave):
         return self.data[chave]
 
     def __contains__(self, chave):
         return chave in self.data
 
-    # Q4: Exclusão
+    #Exclusão
     def __delitem__(self, chave):
         del self.data[chave]
