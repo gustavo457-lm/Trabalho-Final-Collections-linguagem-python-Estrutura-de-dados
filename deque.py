@@ -4,6 +4,9 @@ class Node:
         self.ant = None
         self.prox = None
 
+
+
+
 class Deque:
     def __init__(self):
         self.inicio = None
