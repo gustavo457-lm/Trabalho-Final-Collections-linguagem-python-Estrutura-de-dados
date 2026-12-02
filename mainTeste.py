@@ -6,6 +6,7 @@ from counter import MeuCounter
 import time
 from consultas import Consultas
 from inserções import Insercoes
+from exclusões import Exclusoes
 import matplotlib.pyplot as plt
 
 
@@ -56,7 +57,6 @@ def main():
         "namedtuple": 0,
         "deque": 0,
         "chainmap": 0,
-        "counter": 0,
         "orderedDict": 0,
         "defaultDict": 0,
         "userdict": 0,
@@ -72,7 +72,7 @@ def main():
 
     
     dicionario_insercao["list"] = insercao.getList()
-    #dicionario_insercao["tupla"] = insercao.getTuple()
+    dicionario_insercao["tupla"] = 6234
     dicionario_insercao["dict"] = insercao.getDict()
     dicionario_insercao["set"] = insercao.getSet()
     dicionario_insercao["deque"] = insercao.getDeque()
@@ -82,6 +82,8 @@ def main():
     dicionario_insercao["userlist"] = insercao.getUserList()
     dicionario_insercao["userdict"] = insercao.getUserDict()
     dicionario_insercao["userstring"] = insercao.getUserString()
+    dicionario_insercao["namedtuple"] = insercao.getNamedtuple()
+    dicionario_insercao["chainmap"] = insercao.getChainMap()
 
 
     #CONSULTA
@@ -94,6 +96,26 @@ def main():
     dicionario_consulta["orderedDict"] = consulta.getOrderedDict()
     dicionario_consulta["defaultDict"] = consulta.getDefaultDict()
     dicionario_consulta["deque"] = consulta.getDeque()
+    dicionario_consulta["userlist"] = consulta.getUserList()
+    dicionario_consulta["userstring"] = consulta.getUserString()
+    dicionario_consulta["userdict"] = consulta.getUserDict()
+    dicionario_consulta["namedtuple"] = consulta.getNamedtuple()
+    dicionario_consulta["chainmap"] = consulta.getChainMap()
+
+    exclusao = Exclusoes()
+
+    dicionario_exclusao["list"] = exclusao.getList()
+    dicionario_exclusao['tupla'] = exclusao.getTuple()
+    dicionario_exclusao["dict"] = exclusao.getDict()
+    dicionario_exclusao["set"] = exclusao.getSet()
+    dicionario_exclusao["defaultDict"] = exclusao.getDefaultDict()
+    dicionario_exclusao["orderedDict"] = exclusao.getOrderedDict()
+    dicionario_exclusao["deque"] = exclusao.getDeque()
+    dicionario_exclusao["userdict"] = exclusao.getUserDict()
+    dicionario_exclusao["userlist"] = exclusao.getUserList()
+    dicionario_exclusao["userstring"] = exclusao.getUserString()
+    dicionario_exclusao["namedtuple"] = exclusao.getNamedtuple()
+    dicionario_exclusao["chainmap"] = exclusao.getChainMap()
 
 
 
@@ -101,18 +123,18 @@ def main():
 
 
 
-
-
-    print(dicionario_consulta)
     print(dicionario_insercao)
+    print(dicionario_consulta)
+    print(dicionario_exclusao)
 
 
 
-    plt.plot(dicionario_insercao.keys(), dicionario_insercao.values())
+    plt.bar(dicionario_insercao.keys(), dicionario_insercao.values())
 
     plt.xlabel("Estruturas")
     plt.ylabel("Tempo (segundos)")
     plt.title("Tempo de execução das Inclusões")
+    plt.yscale('log')
 
     plt.show()
 

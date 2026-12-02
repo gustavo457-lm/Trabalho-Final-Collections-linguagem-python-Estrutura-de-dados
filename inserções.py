@@ -1,11 +1,11 @@
-from tupla import Tupla
-from deque import Deque
 from defaultDict import MeuDefaultDict
 from orderedDict import MeuOrderedDict
+from UserString import userString
+from UserList import userList
+from UserDict import userDict
 from counter import MeuCounter
-from deque import Deque
 import time
-from collections import UserDict, UserList, UserString
+from collections import namedtuple, ChainMap, deque, OrderedDict
 
 class Insercoes():
     def __init__(self, texto):
@@ -56,7 +56,7 @@ class Insercoes():
         return (fim - inicio)
     
     def getOrderedDict(self):
-        dicionario = MeuOrderedDict()
+        dicionario = OrderedDict()
         inicio = time.perf_counter()
         for palavra in self.texto:
             if palavra not in dicionario:
@@ -75,10 +75,53 @@ class Insercoes():
         return (fim - inicio)
 
     def getDeque(self):
-        deque = Deque()
+        meu_deque = deque()
         inicio = time.perf_counter()
         for palavra in self.texto:
-            deque.append(palavra)
+            meu_deque.append(palavra)
         fim = time.perf_counter()
         return (fim - inicio)
+
+    def getUserList(self):
+        userlist = userList()
+        inicio = time.perf_counter()
+        userlist.adicionar(self.texto)  
+        fim = time.perf_counter()
+        return fim - inicio
+
+    def getUserString(self):
+        userstring = userString(seq="")
+        inicio = time.perf_counter()
+        userstring.adicionar(self.texto)
+        fim = time.perf_counter()
+        return fim - inicio
+
+    def getUserDict(self):
+        userdict = userDict()
+        inicio = time.perf_counter()
+        userdict.adicionar(self.texto)
+        fim = time.perf_counter()
+        return fim - inicio
+
+    def getNamedtuple(self):
+        palavra = namedtuple("palavra", ["nome"])
+        palavras = []
+        inicio = time.perf_counter()
+        for item in self.texto:
+            palavras.append(palavra(item))
+        fim = time.perf_counter()
+        return fim - inicio
+
+    def getChainMap(self):
+        inicio = time.perf_counter()
+        d1 = {}
+        d2 = {}
+        chainmap = ChainMap(d1, d2)
+        for item in self.texto:
+            if item not in chainmap:
+                chainmap[item] = 1
+            else:
+                chainmap[item] += 1
+        fim = time.perf_counter()
+        return fim - inicio
 
