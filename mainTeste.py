@@ -58,6 +58,7 @@ def main():
     }
 
     n = 25
+    
     #INSERÇÃO
     with open('leipzig100k.txt', 'r', encoding='UTF-8') as arquivo_texto:
         texto = arquivo_texto.read().split()
@@ -65,7 +66,7 @@ def main():
 
     for i in range(n):
         dicionario_insercao["list"] += insercao.getList()/n
-        dicionario_insercao["tupla"] = 6163.43
+        dicionario_insercao["tupla"] += insercao.getTuple()/n
         dicionario_insercao["dict"] += insercao.getDict()/n
         dicionario_insercao["set"] += insercao.getSet()/n
         dicionario_insercao["deque"] += insercao.getDeque()/n
