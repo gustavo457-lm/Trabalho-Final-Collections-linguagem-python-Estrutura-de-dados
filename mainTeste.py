@@ -1,8 +1,3 @@
-from tupla import Tupla
-from deque import Deque
-from defaultDict import MeuDefaultDict
-from orderedDict import MeuOrderedDict
-from counter import MeuCounter
 import time
 from consultas import Consultas
 from inserções import Insercoes
@@ -13,8 +8,6 @@ import matplotlib.pyplot as plt
 
 def main():
 
-    counter = MeuCounter()
-    counter.update("chave")
     dicionario_consulta = {
 
         "list": 0,
@@ -64,58 +57,60 @@ def main():
         "userlist": 0        
     }
 
-
+    n = 10
     #INSERÇÃO
     with open('leipzig100k.txt', 'r', encoding='UTF-8') as arquivo_texto:
         texto = arquivo_texto.read().split()
     insercao = Insercoes(texto)
 
-    
-    dicionario_insercao["list"] = insercao.getList()
-    dicionario_insercao["tupla"] = 6234
-    dicionario_insercao["dict"] = insercao.getDict()
-    dicionario_insercao["set"] = insercao.getSet()
-    dicionario_insercao["deque"] = insercao.getDeque()
-    dicionario_insercao["counter"] = insercao.getCounter()
-    dicionario_insercao["orderedDict"] = insercao.getOrderedDict()
-    dicionario_insercao["defaultDict"] = insercao.getDefaultDict()
-    dicionario_insercao["userlist"] = insercao.getUserList()
-    dicionario_insercao["userdict"] = insercao.getUserDict()
-    dicionario_insercao["userstring"] = insercao.getUserString()
-    dicionario_insercao["namedtuple"] = insercao.getNamedtuple()
-    dicionario_insercao["chainmap"] = insercao.getChainMap()
+    for i in range(n):
+        dicionario_insercao["list"] += insercao.getList()/n
+        #dicionario_insercao["tupla"] += insercao.getTuple()/n
+        dicionario_insercao["dict"] += insercao.getDict()/n
+        dicionario_insercao["set"] += insercao.getSet()/n
+        dicionario_insercao["deque"] += insercao.getDeque()/n
+        dicionario_insercao["counter"] += insercao.getCounter()/n
+        dicionario_insercao["orderedDict"] += insercao.getOrderedDict()/n
+        dicionario_insercao["defaultDict"] += insercao.getDefaultDict()/n
+        dicionario_insercao["userlist"] += insercao.getUserList()/n
+        dicionario_insercao["userdict"] += insercao.getUserDict()/n
+        dicionario_insercao["userstring"] += insercao.getUserString()/n
+        dicionario_insercao["namedtuple"] += insercao.getNamedtuple()/n
+        dicionario_insercao["chainmap"] += insercao.getChainMap()/n
 
 
     #CONSULTA
     consulta = Consultas()
-    dicionario_consulta['list'] = consulta.getList()
-    dicionario_consulta['tupla'] = consulta.getTupla()
-    dicionario_consulta["set"] = consulta.getSet()
-    dicionario_consulta["dict"] = consulta.getDict()
-    dicionario_consulta["counter"] = consulta.getCounter()
-    dicionario_consulta["orderedDict"] = consulta.getOrderedDict()
-    dicionario_consulta["defaultDict"] = consulta.getDefaultDict()
-    dicionario_consulta["deque"] = consulta.getDeque()
-    dicionario_consulta["userlist"] = consulta.getUserList()
-    dicionario_consulta["userstring"] = consulta.getUserString()
-    dicionario_consulta["userdict"] = consulta.getUserDict()
-    dicionario_consulta["namedtuple"] = consulta.getNamedtuple()
-    dicionario_consulta["chainmap"] = consulta.getChainMap()
+    for i in range(n):
+        dicionario_consulta['list'] = consulta.getList()/n
+        dicionario_consulta['tupla'] = consulta.getTupla()/n
+        dicionario_consulta["set"] = consulta.getSet()/n
+        dicionario_consulta["dict"] = consulta.getDict()/n
+        dicionario_consulta["counter"] = consulta.getCounter()/n
+        dicionario_consulta["orderedDict"] = consulta.getOrderedDict()/n
+        dicionario_consulta["defaultDict"] = consulta.getDefaultDict()/n
+        dicionario_consulta["deque"] = consulta.getDeque()/n
+        dicionario_consulta["userlist"] = consulta.getUserList()/n
+        dicionario_consulta["userstring"] = consulta.getUserString()/n
+        dicionario_consulta["userdict"] = consulta.getUserDict()/n
+        dicionario_consulta["namedtuple"] = consulta.getNamedtuple()/n
+        dicionario_consulta["chainmap"] = consulta.getChainMap()/n
 
+    #EXCLUSÃO
     exclusao = Exclusoes()
-
-    dicionario_exclusao["list"] = exclusao.getList()
-    dicionario_exclusao['tupla'] = exclusao.getTuple()
-    dicionario_exclusao["dict"] = exclusao.getDict()
-    dicionario_exclusao["set"] = exclusao.getSet()
-    dicionario_exclusao["defaultDict"] = exclusao.getDefaultDict()
-    dicionario_exclusao["orderedDict"] = exclusao.getOrderedDict()
-    dicionario_exclusao["deque"] = exclusao.getDeque()
-    dicionario_exclusao["userdict"] = exclusao.getUserDict()
-    dicionario_exclusao["userlist"] = exclusao.getUserList()
-    dicionario_exclusao["userstring"] = exclusao.getUserString()
-    dicionario_exclusao["namedtuple"] = exclusao.getNamedtuple()
-    dicionario_exclusao["chainmap"] = exclusao.getChainMap()
+    for i in range(n):
+        dicionario_exclusao["list"] = exclusao.getList()/n
+        dicionario_exclusao['tupla'] = exclusao.getTuple()/n
+        dicionario_exclusao["dict"] = exclusao.getDict()/n
+        dicionario_exclusao["set"] = exclusao.getSet()/n
+        dicionario_exclusao["defaultDict"] = exclusao.getDefaultDict()/n
+        dicionario_exclusao["orderedDict"] = exclusao.getOrderedDict()/n
+        dicionario_exclusao["deque"] = exclusao.getDeque()/n
+        dicionario_exclusao["userdict"] = exclusao.getUserDict()/n
+        dicionario_exclusao["userlist"] = exclusao.getUserList()/n
+        dicionario_exclusao["userstring"] = exclusao.getUserString()/n
+        dicionario_exclusao["namedtuple"] = exclusao.getNamedtuple()/n
+        dicionario_exclusao["chainmap"] = exclusao.getChainMap()/n
 
 
 
@@ -158,5 +153,5 @@ def main():
     
 
     plt.show()    
-    #EXCLUSÃO
+
 main()

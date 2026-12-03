@@ -1,12 +1,8 @@
-from tupla import Tupla
-from defaultDict import MeuDefaultDict
-from orderedDict import MeuOrderedDict
-from counter import MeuCounter
 from UserString import userString
 from UserList import userList
 from UserDict import userDict
 import time
-from collections import namedtuple, ChainMap, deque, OrderedDict
+from collections import namedtuple, ChainMap, deque, OrderedDict, defaultdict, Counter
 
 class Consultas:
     palavras = ["Lisbon", "NASA", "Kyunghee", "Konkuk", "Sogang", "momentarily", "rubella", "vaccinations", "government", "Authorities"]
@@ -14,36 +10,27 @@ class Consultas:
         pass
     def getList(self):
         lista = self.palavras
-        total = 0
-        for i in range(1000):
-            inicio = time.perf_counter()
-            for item in lista:
-                print(item)
-            fim = time.perf_counter()
-            total += (fim - inicio)/1000
-        return total
+        inicio = time.perf_counter()
+        for item in lista:
+            print(item)
+        fim = time.perf_counter()
+        return fim - inicio
 
     def getTupla(self):
         tupla = (self.palavras)
-        total = 0
-        for i in range(1000):
-            inicio = time.perf_counter()
-            for item in tupla:
-                print(item)
-            fim = time.perf_counter()
-            total += (fim - inicio)/1000
-        return total
+        inicio = time.perf_counter()
+        for item in tupla:
+            print(item)
+        fim = time.perf_counter()
+        return fim - inicio
 
     def getSet(self):
         set = self.palavras
-        total = 0
-        for i in range(1000):
-            inicio = time.perf_counter()
-            for item in set:
-                print(item)
-            fim = time.perf_counter()
-            total += (fim - inicio)/1000
-        return total
+        inicio = time.perf_counter()
+        for item in set:
+            print(item)
+        fim = time.perf_counter()
+        return fim - inicio
 
     def getDict(self):
         dicionario = {}
@@ -52,25 +39,19 @@ class Consultas:
                 dicionario[palavra] = 1
             else:
                 dicionario[palavra] += 1
-        total = 0
-        for i in range(1000):
-            inicio = time.perf_counter()
-            for item in dicionario:
-                print(f"{item}: {dicionario[item]}")
-            fim = time.perf_counter()
-            total += (fim - inicio)/1000
-        return total
+        inicio = time.perf_counter()
+        for item in dicionario:
+            print(f"{item}: {dicionario[item]}")
+        fim = time.perf_counter()
+        return fim - inicio
 
     def getCounter(self):
-        counter = MeuCounter(self.palavras)
-        total = 0
-        for i in range(1000):
-            inicio = time.perf_counter()
-            for item in self.palavras:
-                print(counter[item])
-            fim = time.perf_counter()
-            total += (fim - inicio)/1000          
-        return total
+        counter = Counter(self.palavras)
+        inicio = time.perf_counter()
+        for item in self.palavras:
+            print(counter[item])
+        fim = time.perf_counter()
+        return fim - inicio
 
     def getOrderedDict(self):
         dicionario = OrderedDict()
@@ -79,91 +60,69 @@ class Consultas:
                 dicionario[palavra] = 1
             else:
                 dicionario[palavra] += 1
-        total = 0
-        for i in range(1000):
-            inicio = time.perf_counter()
-            for item in dicionario:
-                print(f"{item}: {dicionario[item]}")
-            fim = time.perf_counter()
-            total += (fim - inicio)/1000
-        return total
+        inicio = time.perf_counter()
+        for item in dicionario:
+            print(f"{item}: {dicionario[item]}")
+        fim = time.perf_counter()
+        return fim - inicio
 
     def getDefaultDict(self):
-        dicionario = MeuDefaultDict(int)
+        dicionario = defaultdict(int)
         for palavra in self.palavras:
             dicionario[palavra] += 1
-        total = 0
-        for i in range(1000):
-            inicio = time.perf_counter()
-            for item in dicionario:
-                print(f"{item}: {dicionario[item]}")
-            fim = time.perf_counter()
-            total += (fim - inicio)/1000
-        return total
+        inicio = time.perf_counter()
+        for item in dicionario:
+            print(f"{item}: {dicionario[item]}")
+        fim = time.perf_counter()
+        return fim - inicio
 
     def getDeque(self):
         meu_deque = deque()
         for palavra in self.palavras:
             meu_deque.append(palavra)
-        total = 0
-        for i in range(1000):
-            inicio = time.perf_counter()
-            for item in meu_deque:
-                print(item)
-            fim = time.perf_counter()
-            total += (fim - inicio)/1000
-        return total
+        inicio = time.perf_counter()
+        for item in meu_deque:
+            print(item)
+        fim = time.perf_counter()
+        return fim - inicio
 
     def getUserList(self):
-        total = 0
         userlist = userList()
         userlist.adicionar(self.palavras)
-        for i in range(1000):
-            inicio = time.perf_counter()
-            for item in userlist:
-                print(item)
-            fim = time.perf_counter()
-            total += (fim-inicio)/1000
-        return total
+        inicio = time.perf_counter()
+        for item in userlist:
+            print(item)
+        fim = time.perf_counter()
+        return fim - inicio
 
     def getUserString(self):
-        total = 0
         userstring = userString(seq="")
         userstring.adicionar(self.palavras)        
-        for i in range(1000):
-            inicio = time.perf_counter()
-            print(userstring)
-            fim = time.perf_counter()
-            total += (fim-inicio)/1000
-        return total
+        inicio = time.perf_counter()
+        print(userstring)
+        fim = time.perf_counter()
+        return fim - inicio
 
     def getUserDict(self):
-        total = 0
         userdict = userDict()
         userdict.adicionar(self.palavras)
-        for i in range(1000):
-            inicio = time.perf_counter()
-            userdict.listar()
-            fim = time.perf_counter()
-            total += (fim-inicio)/1000
-        return total
+        inicio = time.perf_counter()
+        userdict.listar()
+        fim = time.perf_counter()
+        return fim - inicio
 
     def getNamedtuple(self):
         palavra = namedtuple("palavra", ["nome"])
         palavras = []
-        total = 0
         for item in self.palavras:
             palavras.append(palavra(item))
-        for i in range(1000):
-            inicio = time.perf_counter()
-            for item in palavras:
-                print(item.nome)
-            fim = time.perf_counter()
-            total += (fim-inicio)/1000
-        return total
+        inicio = time.perf_counter()
+        for item in palavras:
+            print(item.nome)
+        fim = time.perf_counter()
+        return fim - inicio
 
     def getChainMap(self):
-        total = 0
         d1 = {}
         d2 = {}
         chainmap = ChainMap(d1, d2)
@@ -173,9 +132,7 @@ class Consultas:
             else:
                 chainmap[item] += 1
         inicio = time.perf_counter()
-        for i in range(1000):
-            for item in chainmap:
-                print(f"{item}: {chainmap[item]}")
+        for item in chainmap:
+            print(f"{item}: {chainmap[item]}")
         fim = time.perf_counter()
-        total += (fim-inicio) / 1000
-        return total
+        return fim - inicio

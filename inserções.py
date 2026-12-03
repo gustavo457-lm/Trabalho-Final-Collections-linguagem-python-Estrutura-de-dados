@@ -1,11 +1,9 @@
-from defaultDict import MeuDefaultDict
-from orderedDict import MeuOrderedDict
+
 from UserString import userString
 from UserList import userList
 from UserDict import userDict
-from counter import MeuCounter
 import time
-from collections import namedtuple, ChainMap, deque, OrderedDict
+from collections import namedtuple, ChainMap, deque, OrderedDict, defaultdict, Counter
 
 class Insercoes():
     def __init__(self, texto):
@@ -23,8 +21,8 @@ class Insercoes():
     def getTuple(self):
         inicio = time.perf_counter()
         tupla = ()
-        for i in range(200000):
-            tupla = tupla + (i,)
+        for palavra in self.texto:
+            tupla = tupla + (palavra, )
         fim = time.perf_counter()
         return (fim - inicio)
 
@@ -48,7 +46,7 @@ class Insercoes():
         return (fim - inicio)
 
     def getCounter(self):
-        counter = MeuCounter()
+        counter = Counter()
         inicio = time.perf_counter()
         for palavra in self.texto:
             counter.update(palavra)
@@ -67,7 +65,7 @@ class Insercoes():
         return (fim - inicio)
 
     def getDefaultDict(self):
-        dicionario = MeuDefaultDict(int)
+        dicionario = defaultdict(int)
         inicio = time.perf_counter()
         for palavra in self.texto:
             dicionario[palavra] += 1

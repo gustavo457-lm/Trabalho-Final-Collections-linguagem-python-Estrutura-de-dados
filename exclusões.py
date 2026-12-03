@@ -1,12 +1,8 @@
-from tupla import Tupla
-from defaultDict import MeuDefaultDict
-from orderedDict import MeuOrderedDict
-from counter import MeuCounter
 from UserString import userString
 from UserList import userList
 from UserDict import userDict
 import time
-from collections import namedtuple, ChainMap, deque, OrderedDict
+from collections import namedtuple, ChainMap, deque, OrderedDict, defaultdict, Counter
 
 class Exclusoes():
     palavras = ["Lisbon", "NASA", "Kyunghee", "Konkuk", "Sogang", "momentarily", "rubella", "vaccinations", "government", "Authorities"]
@@ -50,14 +46,6 @@ class Exclusoes():
             removido = meu_set.pop()
         fim = time.perf_counter()
         return (fim - inicio)
-
-    def getCounter(self):
-        counter = MeuCounter()
-        inicio = time.perf_counter()
-        for palavra in self.palavras:
-            counter.update(palavra)
-        fim = time.perf_counter()
-        return (fim - inicio)
     
     def getOrderedDict(self):
         dicionario = OrderedDict()
@@ -73,7 +61,7 @@ class Exclusoes():
         return (fim - inicio)
 
     def getDefaultDict(self):
-        dicionario = MeuDefaultDict(int)
+        dicionario = defaultdict(int)
         for palavra in self.palavras:
             dicionario[palavra] += 1
         inicio = time.perf_counter()
