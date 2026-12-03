@@ -33,49 +33,56 @@ class Consultas:
         return fim - inicio
 
     def getDict(self):
+        tempo = 0
         dicionario = {}
         for palavra in self.palavras:
             if palavra not in dicionario:
                 dicionario[palavra] = 1
             else:
                 dicionario[palavra] += 1
-        inicio = time.perf_counter()
         for item in dicionario:
+            inicio = time.perf_counter()
             print(f"{item}: {dicionario[item]}")
-        fim = time.perf_counter()
-        return fim - inicio
+            fim = time.perf_counter()
+        tempo += (fim - inicio)
+        return tempo
 
     def getCounter(self):
+        tempo = 0
         counter = Counter(self.palavras)
-        inicio = time.perf_counter()
         for item in self.palavras:
+            inicio = time.perf_counter()
             print(counter[item])
-        fim = time.perf_counter()
-        return fim - inicio
+            fim = time.perf_counter()
+        tempo += (fim-inicio)
+        return tempo
 
     def getOrderedDict(self):
+        tempo = 0
         dicionario = OrderedDict()
         for palavra in self.palavras:
             if palavra not in dicionario:
                 dicionario[palavra] = 1
             else:
                 dicionario[palavra] += 1
-        inicio = time.perf_counter()
         for item in dicionario:
+            inicio = time.perf_counter()
             print(f"{item}: {dicionario[item]}")
-        fim = time.perf_counter()
-        return fim - inicio
+            fim = time.perf_counter()
+        tempo += fim-inicio
+        return tempo
 
     def getDefaultDict(self):
+        tempo = 0
         dicionario = defaultdict(int)
         for palavra in self.palavras:
             dicionario[palavra] += 1
-        inicio = time.perf_counter()
         for item in dicionario:
+            inicio = time.perf_counter()
             print(f"{item}: {dicionario[item]}")
-        fim = time.perf_counter()
-        return fim - inicio
-
+            fim = time.perf_counter()
+        tempo += (fim-inicio)
+        return tempo
     def getDeque(self):
         meu_deque = deque()
         for palavra in self.palavras:
@@ -125,14 +132,16 @@ class Consultas:
     def getChainMap(self):
         d1 = {}
         d2 = {}
+        tempo = 0
         chainmap = ChainMap(d1, d2)
         for item in self.palavras:
             if item not in chainmap:
                 chainmap[item] = 1
             else:
                 chainmap[item] += 1
-        inicio = time.perf_counter()
         for item in chainmap:
+            inicio = time.perf_counter()
             print(f"{item}: {chainmap[item]}")
-        fim = time.perf_counter()
-        return fim - inicio
+            fim = time.perf_counter()
+        tempo += (fim-inicio)
+        return tempo

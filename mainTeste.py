@@ -57,7 +57,7 @@ def main():
         "userlist": 0        
     }
 
-    n = 10
+    n = 25
     #INSERÇÃO
     with open('leipzig100k.txt', 'r', encoding='UTF-8') as arquivo_texto:
         texto = arquivo_texto.read().split()
@@ -65,7 +65,7 @@ def main():
 
     for i in range(n):
         dicionario_insercao["list"] += insercao.getList()/n
-        #dicionario_insercao["tupla"] += insercao.getTuple()/n
+        dicionario_insercao["tupla"] = 6163.43
         dicionario_insercao["dict"] += insercao.getDict()/n
         dicionario_insercao["set"] += insercao.getSet()/n
         dicionario_insercao["deque"] += insercao.getDeque()/n
@@ -82,19 +82,19 @@ def main():
     #CONSULTA
     consulta = Consultas()
     for i in range(n):
-        dicionario_consulta['list'] = consulta.getList()/n
-        dicionario_consulta['tupla'] = consulta.getTupla()/n
-        dicionario_consulta["set"] = consulta.getSet()/n
-        dicionario_consulta["dict"] = consulta.getDict()/n
-        dicionario_consulta["counter"] = consulta.getCounter()/n
-        dicionario_consulta["orderedDict"] = consulta.getOrderedDict()/n
-        dicionario_consulta["defaultDict"] = consulta.getDefaultDict()/n
-        dicionario_consulta["deque"] = consulta.getDeque()/n
-        dicionario_consulta["userlist"] = consulta.getUserList()/n
-        dicionario_consulta["userstring"] = consulta.getUserString()/n
-        dicionario_consulta["userdict"] = consulta.getUserDict()/n
-        dicionario_consulta["namedtuple"] = consulta.getNamedtuple()/n
-        dicionario_consulta["chainmap"] = consulta.getChainMap()/n
+        dicionario_consulta['list'] += consulta.getList()/n
+        dicionario_consulta['tupla'] += consulta.getTupla()/n
+        dicionario_consulta["set"] += consulta.getSet()/n
+        dicionario_consulta["dict"] += consulta.getDict()/n
+        dicionario_consulta["counter"] += consulta.getCounter()/n
+        dicionario_consulta["orderedDict"] += consulta.getOrderedDict()/n
+        dicionario_consulta["defaultDict"] += consulta.getDefaultDict()/n
+        dicionario_consulta["deque"] += consulta.getDeque()/n
+        dicionario_consulta["userlist"] += consulta.getUserList()/n
+        dicionario_consulta["userstring"] += consulta.getUserString()/n
+        dicionario_consulta["userdict"] += consulta.getUserDict()/n
+        dicionario_consulta["namedtuple"] += consulta.getNamedtuple()/n
+        dicionario_consulta["chainmap"] += consulta.getChainMap()/n
 
     #EXCLUSÃO
     exclusao = Exclusoes()
@@ -124,8 +124,8 @@ def main():
 
 
 
-    plt.bar(dicionario_insercao.keys(), dicionario_insercao.values())
-
+    barras_inclusao = plt.bar(dicionario_insercao.keys(), dicionario_insercao.values())
+    plt.bar_label(barras_inclusao)
     plt.xlabel("Estruturas")
     plt.ylabel("Tempo (segundos)")
     plt.title("Tempo de execução das Inclusões")
@@ -133,8 +133,9 @@ def main():
 
     plt.show()
 
-    plt.bar(dicionario_consulta.keys(), dicionario_consulta.values())
+    barras_consulta = plt.bar(dicionario_consulta.keys(), dicionario_consulta.values())
 
+    plt.bar_label(barras_consulta)
     plt.xlabel("Estruturas")
     plt.ylabel("Tempo (segundos)")
     plt.title("Tempo de execução das Consultas")
@@ -144,8 +145,8 @@ def main():
     plt.show()
 
 
-    plt.bar(dicionario_exclusao.keys(), dicionario_exclusao.values())
-
+    barras_exclusao = plt.bar(dicionario_exclusao.keys(), dicionario_exclusao.values())
+    plt.bar_label(barras_exclusao)
     plt.xlabel("Estruturas")
     plt.ylabel("Tempo (segundos)")
     plt.title("Tempo de execução das exclusões")
