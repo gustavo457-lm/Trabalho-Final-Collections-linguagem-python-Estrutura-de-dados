@@ -64,7 +64,7 @@ def main():
         texto = arquivo_texto.read().split()
     insercao = Insercoes(texto)
 
-    for i in range(n):
+    """    for i in range(n):
         dicionario_insercao["list"] += insercao.getList()/n
         dicionario_insercao["tupla"] += insercao.getTuple()/n
         dicionario_insercao["dict"] += insercao.getDict()/n
@@ -77,7 +77,7 @@ def main():
         dicionario_insercao["userdict"] += insercao.getUserDict()/n
         dicionario_insercao["userstring"] += insercao.getUserString()/n
         dicionario_insercao["namedtuple"] += insercao.getNamedtuple()/n
-        dicionario_insercao["chainmap"] += insercao.getChainMap()/n
+        dicionario_insercao["chainmap"] += insercao.getChainMap()/n"""
 
 
     #CONSULTA
@@ -88,7 +88,7 @@ def main():
         dicionario_consulta["set"] += consulta.getSet()/n
         dicionario_consulta["dict"] += consulta.getDict()/n
         dicionario_consulta["counter"] += consulta.getCounter()/n
-        dicionario_consulta["orderedDict"] += consulta.getOrderedDict()/n
+        dicionario_consulta["orderedDict"] += consulta.getOrderedDict()/n 
         dicionario_consulta["defaultDict"] += consulta.getDefaultDict()/n
         dicionario_consulta["deque"] += consulta.getDeque()/n
         dicionario_consulta["userlist"] += consulta.getUserList()/n
@@ -100,18 +100,18 @@ def main():
     #EXCLUSÃO
     exclusao = Exclusoes()
     for i in range(n):
-        dicionario_exclusao["list"] = exclusao.getList()/n
-        dicionario_exclusao['tupla'] = exclusao.getTuple()/n
-        dicionario_exclusao["dict"] = exclusao.getDict()/n
-        dicionario_exclusao["set"] = exclusao.getSet()/n
-        dicionario_exclusao["defaultDict"] = exclusao.getDefaultDict()/n
-        dicionario_exclusao["orderedDict"] = exclusao.getOrderedDict()/n
-        dicionario_exclusao["deque"] = exclusao.getDeque()/n
-        dicionario_exclusao["userdict"] = exclusao.getUserDict()/n
-        dicionario_exclusao["userlist"] = exclusao.getUserList()/n
-        dicionario_exclusao["userstring"] = exclusao.getUserString()/n
-        dicionario_exclusao["namedtuple"] = exclusao.getNamedtuple()/n
-        dicionario_exclusao["chainmap"] = exclusao.getChainMap()/n
+        dicionario_exclusao["list"] += exclusao.getList()/n
+        dicionario_exclusao['tupla'] += exclusao.getTuple()/n
+        dicionario_exclusao["dict"] += exclusao.getDict()/n
+        dicionario_exclusao["set"] += exclusao.getSet()/n
+        dicionario_exclusao["defaultDict"] += exclusao.getDefaultDict()/n
+        dicionario_exclusao["orderedDict"] += exclusao.getOrderedDict()/n
+        dicionario_exclusao["deque"] += exclusao.getDeque()/n
+        dicionario_exclusao["userdict"] += exclusao.getUserDict()/n
+        dicionario_exclusao["userlist"] += exclusao.getUserList()/n
+        dicionario_exclusao["userstring"] += exclusao.getUserString()/n
+        dicionario_exclusao["namedtuple"] += exclusao.getNamedtuple()/n
+        dicionario_exclusao["chainmap"] += exclusao.getChainMap()/n 
 
 
 
@@ -138,7 +138,7 @@ def main():
 
     plt.bar_label(barras_consulta)
     plt.xlabel("Estruturas")
-    plt.ylabel("Tempo (segundos)")
+    plt.ylabel("Tempo (ms)")
     plt.title("Tempo de execução das Consultas")
 
     

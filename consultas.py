@@ -111,12 +111,15 @@ class Consultas:
         return fim - inicio
 
     def getUserDict(self):
+        tempo = 0
         userdict = userDict()
         userdict.adicionar(self.palavras)
-        inicio = time.perf_counter()
-        userdict.listar()
-        fim = time.perf_counter()
-        return fim - inicio
+        for item in userdict:
+            inicio = time.perf_counter()
+            print(f"{item}: {userdict[item]}")
+            fim = time.perf_counter()
+        tempo += (fim-inicio)
+        return tempo
 
     def getNamedtuple(self):
         palavra = namedtuple("palavra", ["nome"])
